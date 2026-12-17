@@ -1,0 +1,64 @@
+import Image from "next/image";
+import { BorderBeam } from "../ui/border-beam";
+import { Button } from "../ui";
+import { HeroSnow } from "./hero-snow";
+import { Navigation } from "./navigation";
+import { Showcase } from "./showcase";
+import styles from "./hero.module.css";
+
+export function Hero() {
+  return (
+    <section className={`hero ${styles.hero}`} data-enter aria-labelledby="hero-title">
+      <div className={styles.stage}>
+        <div className={`hero__media ${styles.art}`} data-enter-media>
+          <Image
+            src="/images/image.png"
+            alt=""
+            fill
+            unoptimized
+            fetchPriority="high"
+            loading="eager"
+            sizes="100vw"
+          />
+        </div>
+        <HeroSnow />
+        <Navigation />
+        <div className={`wrap hero-text ${styles.content}`}>
+          <h1 id="hero-title" tabIndex={-1}>
+            Make the ordinary<br />look extraordinary.
+          </h1>
+          <p className={`hero__lead ${styles.description}`}>Beautiful screenshots, ready to share in seconds.</p>
+          <div className={`btn-row ${styles.actions}`}>
+            <BorderBeam
+              size="md"
+              colorVariant="colorful"
+              strength={1}
+              brightness={1.65}
+              saturation={1.6}
+              glowSize={1.35}
+              theme="dark"
+              borderRadius={9999}
+              className={styles.ctaBeam}
+              css={`
+                [data-beam="{id}"] {
+                  --beam-stroke-opacity: 2.4;
+                  --beam-bloom-opacity: 1.6;
+                }
+                [data-beam="{id}"]::after,
+                [data-beam="{id}"] [data-beam-bloom] {
+                  padding: 3px;
+                }
+              `}
+            >
+              <Button className="btn" href="/studio">Open Studio</Button>
+            </BorderBeam>
+            <p>Free forever. No account required.</p>
+          </div>
+        </div>
+      </div>
+      <div className={styles.preview}>
+        <Showcase />
+      </div>
+    </section>
+  );
+}

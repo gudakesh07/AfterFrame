@@ -1,0 +1,67 @@
+import { describe, expect, it } from "vitest";
+import {
+  computeSmartTrimBounds,
+  orientedPercentToSourceCrop,
+  sourceCropToOrientedPercent,
+} from "../../app/studio/crop-utils";
+
+function makeSolidBuffer(width: number, height: number, rgba: [number, number, number, number]) {
+  const data = new Uint8ClampedArray(width * height * 4);
+  for (let i = 0; i < data.length; i += 4) {
+    data[i] = rgba[0];
+    data[i + 1] = rgba[1];
+    data[i + 2] = rgba[2];
+    data[i + 3] = rgba[3];
+  }
+  return data;
+}
+
+describe("Crop utils & conservative Smart Trim", () => {
+  it("trims uniform outer margins around inner content", () => {
+    const w = 100;
+    const h = 80;
+    const data = makeSolidBuffer(w, h, [255, 255, 255, 255]);
+    // Inner dark rectangle at x: 20..79, y: 15..64 (60×50)
+    for (let y = 15; y < 65; y += 1) {
+      for (let x = 20; x < 80; x += 1) {
+        const idx = (y * w + x) * 4;
+        data[idx] = 30;
+        data[idx + 1] = 36;
+        data[idx + 2] = 44;
+      }
+    }
+    expect(computeSmartTrimBounds(data, w, h, 12)).toEqual({
+      x: 20,
+      y: 15,
+      width: 60,
+      height: 50,
+    });
+  });
+
+  it("preserves original when image is blank or corners disagree", () => {
+    const blank = makeSolidBuffer(60, 60, [255, 255, 255, 255]);
+    expect(computeSmartTrimBounds(blank, 60, 60, 12)).toBeNull();
+
+    const mixed = makeSolidBuffer(60, 60, [255, 255, 255, 255]);
+    // Make two corners dark so corners disagree
+    mixed[0] = 10;
+    mixed[1] = 10;
+    mixed[2] = 10;
+    mixed[(60 - 1) * 4] = 10;
+    mixed[(60 - 1) * 4 + 1] = 10;
+    mixed[(60 - 1) * 4 + 2] = 10;
+    expect(computeSmartTrimBounds(mixed, 60, 60, 12)).toBeNull();
+  });
+
+  it("maps crop coordinates accurately before and after 90° rotation", () => {
+    const crop = orientedPercentToSourceCrop({ x: 10, y: 20, width: 50, height: 40 }, 1000, 500, 0);
+    expect(crop).toEqual({ x: 100, y: 100, width: 500, height: 200 });
+
+    const rotated = orientedPercentToSourceCrop({ x: 20, y: 10, width: 40, height: 50 }, 1000, 500, 90);
+    const roundTrip = sourceCropToOrientedPercent(rotated, 1000, 500, 90);
+    expect(Math.round(roundTrip.x)).toBe(20);
+    expect(Math.round(roundTrip.y)).toBe(10);
+    expect(Math.round(roundTrip.width)).toBe(40);
+    expect(Math.round(roundTrip.height)).toBe(50);
+  });
+});

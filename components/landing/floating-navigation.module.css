@@ -1,0 +1,109 @@
+:global(html):has(.pill) {
+  scrollbar-width: none;
+}
+
+:global(html):has(.pill)::-webkit-scrollbar {
+  display: none;
+}
+
+:global(html):has(.pill) :global(:is(#features, #pricing)) {
+  scroll-margin-top: 96px;
+}
+
+.pill {
+  position: fixed;
+  z-index: 10;
+  inset: 24px auto auto 50%;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  align-items: center;
+  gap: clamp(0.2rem, 1.2vw, 0.9rem);
+  padding: 4px;
+  border: 1px solid rgb(37 44 54 / 12%);
+  border-radius: var(--radius-control);
+  background: rgb(255 250 242 / 88%);
+  color: var(--color-ink);
+  box-shadow: 0 8px 22px rgb(37 44 54 / 14%);
+  backdrop-filter: blur(14px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -8px) scale(0.97);
+  transition: opacity 180ms ease-out, transform 180ms ease-out, visibility 180ms;
+}
+
+.pill[data-visible="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.pill a {
+  position: relative;
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding-inline: clamp(0.35rem, 1.15vw, 0.9rem);
+  border-radius: var(--radius-control);
+  font-size: clamp(0.75rem, 1.35vw, 0.92rem);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    color 180ms cubic-bezier(0.23, 1, 0.32, 1),
+    background-color 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 160ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.links { display: flex; gap: 2px; }
+
+.brand { letter-spacing: -0.05em; }
+.brand svg { flex: none; width: 1rem; }
+
+.activePill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: var(--radius-control);
+  background: #cedef0;
+  pointer-events: none;
+}
+
+.linkContent {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.pill a[aria-current="location"] {
+  color: #244466;
+}
+
+.cta { background: var(--color-ink); color: white; }
+
+.pill a:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill a:hover {
+    text-decoration: none;
+  }
+
+  .links a:not([aria-current="location"]):hover {
+    background: rgb(37 44 54 / 5%);
+  }
+
+  .cta:hover {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill { transition: none; transform: translate(-50%, 0); }
+  .pill a { transition: none; }
+  .pill a:active { transform: none; }
+}

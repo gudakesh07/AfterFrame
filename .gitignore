@@ -1,0 +1,27 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+
+# Local configuration and reports
+.env
+.env.*
+!.env.example
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+/exports/
+/.agent-artifacts/
+/design-references/
+/image.png
+/image-1.png
+/opensource.md
+/release-preparation.md
+/private-notes/
+
+/perf-audit/results.json

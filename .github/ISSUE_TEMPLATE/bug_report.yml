@@ -1,0 +1,42 @@
+name: Bug report
+description: Report reproducible unexpected behavior
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Please use synthetic or sanitized screenshots. Never include credentials or personal information. Report security vulnerabilities privately using the [security policy](https://github.com/gudakesh07/AfterFrame-OSS/blob/main/SECURITY.md).
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Affected area
+      options: [Screenshot Studio, Tweet Studio (experimental), Website, Development setup]
+    validations:
+      required: true
+  - type: textarea
+    id: bug
+    attributes:
+      label: Description and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system and version or commit
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Optional sanitized screenshots or additional context

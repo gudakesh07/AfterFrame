@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme static {
+  --color-page: #fffaf2;
+  --color-surface: #fff;
+  --color-ink: #22292b;
+  --color-muted: #596c7d;
+  --color-coral: #ff8059;
+  --color-peach: #ffd18c;
+  --color-rose: #a77b88;
+  --color-border: #e6dfd7;
+  --color-focus: #596c7d;
+  --font-sans: Geist, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --text-heading: clamp(2.5rem, 6vw, 5rem);
+  --text-heading--line-height: 1.05;
+  --radius-control: 9999px;
+  --radius-panel: 1.5rem;
+  --shadow-panel: 0 12px 40px rgb(34 41 43 / 8%);
+}
+
+:root {
+  color-scheme: light;
+  --page-gutter: clamp(1rem, 4vw, 3rem);
+  --section-space: clamp(3rem, 8vw, 7rem);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+}
+
+.section-container {
+  width: min(100%, 90rem);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.route-shell {
+  padding-block: var(--section-space);
+}
+
+.route-shell h1 {
+  margin-block-end: 1.5rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  line-height: var(--text-heading--line-height);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.125rem;
+  border-radius: var(--radius-control);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:enabled, a.button {
+  cursor: pointer;
+}
+
+.button:enabled:hover, a.button:hover {
+  background: #39454a;
+}
+
+.button:disabled {
+  opacity: 0.55;
+}
+
+.icon-button {
+  min-width: 2.75rem;
+  padding-inline: 0;
+}
+
+.icon-button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  stroke-width: 1.75;
+}

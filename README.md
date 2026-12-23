@@ -35,8 +35,8 @@ Screenshot files are decoded, edited and rendered locally using browser APIs. Ex
 Requires Node.js 26.13.1 and pnpm 10.19.0.
 
 ```sh
-git clone https://github.com/gudakesh07/AfterFrame-OSS.git
-cd AfterFrame-OSS
+git clone https://github.com/gudakesh07/AfterFrame.git
+cd AfterFrame
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -80,7 +80,7 @@ docs/           Architecture and privacy documentation
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), the [architecture guide](docs/architecture.md) and [GitHub issues](https://github.com/gudakesh07/AfterFrame-OSS/issues). The [roadmap](ROADMAP.md) describes proposed milestones for Tweet Studio, editor improvements and future creative tools.
+See [CONTRIBUTING.md](CONTRIBUTING.md), the [architecture guide](docs/architecture.md) and [GitHub issues](https://github.com/gudakesh07/AfterFrame/issues). The [roadmap](ROADMAP.md) describes proposed milestones for Tweet Studio, editor improvements and future creative tools.
 
 For security concerns, follow the private reporting process in [SECURITY.md](SECURITY.md).
 

@@ -4,7 +4,7 @@ labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Please use synthetic or sanitized screenshots. Never include credentials or personal information. Report security vulnerabilities privately using the [security policy](https://github.com/gudakesh07/AfterFrame-OSS/blob/main/SECURITY.md).
+      value: Please use synthetic or sanitized screenshots. Never include credentials or personal information. Report security vulnerabilities privately using the [security policy](https://github.com/gudakesh07/AfterFrame/blob/main/SECURITY.md).
   - type: dropdown
     id: tool
     attributes:

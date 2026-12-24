@@ -66,7 +66,7 @@ Build a small image with a uniform border and a center pixel exactly at the colo
 
 Assert the resulting bounds for both cases using computeSmartTrimBounds.
 
-## 7. Test trimming a one-pixel subject
+## 7. Test Smart Trim’s minimum crop size with a one-pixel subject
 
 **Start in** [tests/unit/crop-utils.test.ts](tests/unit/crop-utils.test.ts)
 
@@ -74,7 +74,7 @@ Place one contrasting pixel off center in a uniform synthetic image.
 
 **Verify**
 
-Assert that Smart Trim returns a 1 × 1 rectangle at the correct coordinates.
+On a 20 × 20 image, assert that Smart Trim returns `null` for a single contrasting pixel and accepts a 4 × 4 subject at the 20% threshold.
 
 ## 8. Check crop coordinates after a half turn
 

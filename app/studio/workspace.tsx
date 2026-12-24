@@ -495,7 +495,7 @@ export function StudioWorkspace() {
             <span>{brand.wordmark}</span>
           </Link>
           <span className={styles.identityDivider} aria-hidden="true">/</span>
-          <Link href="/tools" prefetch={false} className={styles.toolsLink} aria-label="Back to Image Studio">Tools</Link>
+          <Link href="/tools" prefetch={false} className={styles.toolsLink}>Tools</Link>
           <span className={styles.identityDivider} aria-hidden="true">/</span>
           <span className={styles.identityLabel}>Studio</span>
         </div>

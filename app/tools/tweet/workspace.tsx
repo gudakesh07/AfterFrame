@@ -248,7 +248,7 @@ export function TweetWorkspace() {
             <BrandMark /><span>{brand.wordmark}</span>
           </Link>
           <span className={studioStyles.identityDivider} aria-hidden="true">/</span>
-          <Link href="/tools" prefetch={false} className={studioStyles.toolsLink} aria-label="Back to Image Studio">Tools</Link>
+          <Link href="/tools" prefetch={false} className={studioStyles.toolsLink}>Tools</Link>
           <span className={studioStyles.identityDivider} aria-hidden="true">/</span>
           <h1>Tweet Studio</h1>
         </nav>

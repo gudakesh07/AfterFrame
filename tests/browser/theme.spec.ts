@@ -29,7 +29,7 @@ test("the saved Studio theme applies before hydration and stays off the landing 
   await page.getByRole("link", { name: "Open Screenshot Studio" }).click();
   await expect(page).toHaveURL("/studio");
   await expect(workspace).toHaveCSS("color-scheme", "dark");
-  await page.getByRole("link", { name: "Back to Image Studio" }).click();
+  await page.getByRole("link", { name: "Tools", exact: true }).click();
   await expect(page).toHaveURL("/tools");
   await expect(workspace).toHaveCSS("color-scheme", "dark");
 

@@ -32,7 +32,7 @@ test("Image Studio filters tools and restores the full collection using the keyb
   await expect(page).toHaveURL("/tools");
   await page.goForward();
   await expect(page).toHaveURL("/studio");
-  await page.getByRole("link", { name: "Back to Image Studio" }).click();
+  await page.getByRole("link", { name: "Tools", exact: true }).click();
   await expect(page).toHaveURL("/tools");
 });
 

@@ -7,14 +7,14 @@ test("Image Studio filters tools and restores the full collection using the keyb
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Skip to tools" })).toBeFocused();
   await expect(tools.getByRole("heading")).toHaveCount(2);
-  await expect(tools.getByRole("link", { name: "Open Tweet Studio" })).toBeVisible();
-  await expect(tools.getByRole("link")).toHaveCount(2);
+  await expect(tools.getByRole("button", { name: "Coming soon" })).toBeDisabled();
+  await expect(tools.getByRole("link")).toHaveCount(1);
 
   await search.fill("  TWITTER  ");
   await expect(tools.getByRole("heading", { name: "Tweet Studio" })).toBeVisible();
   await expect(tools.getByRole("heading", { name: "Screenshot Studio" })).toHaveCount(0);
-  await expect(tools.getByRole("link", { name: "Open Tweet Studio" })).toBeVisible();
-  await expect(tools.getByRole("link")).toHaveCount(1);
+  await expect(tools.getByRole("button", { name: "Coming soon" })).toBeDisabled();
+  await expect(tools.getByRole("link")).toHaveCount(0);
   await search.fill("frame");
   await expect(tools.getByRole("heading", { name: "Screenshot Studio" })).toBeVisible();
   await search.fill("no such tool");

@@ -67,7 +67,7 @@ export function Footer() {
                 rel="noopener noreferrer"
               >
                 <Image
-                  src="/images/creator-avatar.jpg"
+                  src="/images/creator-avatar.webp"
                   width={22}
                   height={22}
                   sizes="22px"

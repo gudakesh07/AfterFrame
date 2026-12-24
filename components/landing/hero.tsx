@@ -8,7 +8,7 @@ import { Showcase } from "./showcase";
 import styles from "./hero.module.css";
 
 const HERO_BLUR_DATA_URL =
-  "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQBACdASoYAA4APqlCm0kmI6KhMAgAwBUJQBOgBDlEVU+ck5O8CFQ7QADxdRT+3tPFV8o2x/z95AiPebeRmr9qx+GhZtVpPRgSN/ixG9dmDeyNu/ySjVXJGxn/VR50pe/oSM9YG6M85oANPcPvmZlj5Q+3QAAA";
+  "data:image/webp;base64,UklGRhABAABXRUJQVlA4IAQBAADwBQCdASoYAAwAPpE4l0eloyIhMAgAsBIJbACdMoRwN6A4wHiAVC0RFQsvkghaFFcKU3Mf4CBawAD+a7s8Q4xyE9kuvWWSZCJdU14ZtWtfaqZh0IGgXRI8AWMiY+rcCjHiA+tqSrVEqyy9gZY/1LxXcAaddovL8ewPxVI4zisimsM8SbP49EQ6h2eKmwi+1I3gFr+FObgr+ZfIzZoGkngrTm2Qfio9esxxa+H0blmf4ruRuExkjbVr7SDbgWzktloYe4dgsFrZ/peGL+TF9lqPF5lheDMGKsFCDFAwbR9Nr/in2f+P9u3rIM//NlIUQfGSCTz9PrchvKx5n3igvZXx8pgAAA==";
 
 export function Hero() {
   return (
@@ -16,7 +16,7 @@ export function Hero() {
       <div className={styles.stage}>
         <div className={`hero__media ${styles.art}`} data-enter-media>
           <Image
-            src="/images/horizon.webp"
+            src="/images/cloudy-meadow.webp"
             alt=""
             fill
             preload

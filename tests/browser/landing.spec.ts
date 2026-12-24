@@ -215,7 +215,7 @@ test("final CTA section renders benefits, single Studio link, and responsive lay
   expect(browserErrors).toEqual([]);
 });
 
-test("sponsorship banner renders forest backdrop, stacked sponsor buttons, and footer", async ({ page }) => {
+test("sponsorship banner renders mountain backdrop, stacked sponsor buttons, and footer", async ({ page }) => {
   const browserErrors: string[] = [];
   page.on("pageerror", (error) => browserErrors.push(error.message));
   page.on("console", (message) => {
@@ -232,14 +232,14 @@ test("sponsorship banner renders forest backdrop, stacked sponsor buttons, and f
   await expect(support.getByRole("heading", { level: 2, name: "Help keep creativity free." })).toBeVisible();
   await expect(support.getByText("Afterframe is independently built to make beautiful screenshots accessible to everyone. Your support helps keep it free and makes future improvements possible.")).toBeVisible();
 
-  const forestImg = support.locator('img[src*="forest-preview.webp"]');
-  await forestImg.scrollIntoViewIfNeeded();
-  const forestDimensions = await forestImg.evaluate(async (img: HTMLImageElement) => {
+  const mountainImg = support.locator('img[src*="flowering-mountain.webp"]');
+  await mountainImg.scrollIntoViewIfNeeded();
+  const mountainDimensions = await mountainImg.evaluate(async (img: HTMLImageElement) => {
     await img.decode();
     return [img.naturalWidth, img.naturalHeight];
   });
-  expect(forestDimensions[0]).toBeGreaterThan(0);
-  expect(Math.abs(forestDimensions[0] / forestDimensions[1] - 16 / 9)).toBeLessThan(0.02);
+  expect(mountainDimensions[0]).toBeGreaterThan(0);
+  expect(Math.abs(mountainDimensions[0] / mountainDimensions[1] - 2)).toBeLessThan(0.02);
 
   const ghButton = support.getByRole("link", { name: /GitHub Sponsors/ });
   const bmcButton = support.getByRole("link", { name: /Buy Me a Coffee/ });
@@ -267,7 +267,7 @@ test("sponsorship banner renders forest backdrop, stacked sponsor buttons, and f
   await expect(footer.getByRole("navigation", { name: "Footer navigation" }).getByRole("link", { name: "Features" })).toBeVisible();
   await expect(footer.getByRole("navigation", { name: "Footer navigation" }).getByRole("link", { name: "Pricing" })).toBeVisible();
   await expect(footer.getByRole("navigation", { name: "Footer navigation" }).getByRole("link", { name: "Support" })).toBeVisible();
-  const avatarImg = footer.locator('img[src*="creator-avatar.jpg"]');
+  const avatarImg = footer.locator('img[src*="creator-avatar.webp"]');
   await avatarImg.scrollIntoViewIfNeeded();
   const avatarDims = await avatarImg.evaluate(async (img: HTMLImageElement) => {
     await img.decode();

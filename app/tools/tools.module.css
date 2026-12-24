@@ -116,7 +116,8 @@
   color: var(--color-on-action);
   text-align: center;
 }
-.action.action:hover { background: var(--color-action-hover); }
+.action:disabled { cursor: default; }
+.action.action:enabled:hover, a.action.action:hover { background: var(--color-action-hover); }
 .action svg { width: 1.15rem; height: 1.15rem; flex: none; }
 .card .action::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .card:has(.action:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }

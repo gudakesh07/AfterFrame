@@ -698,10 +698,10 @@ export function StudioWorkspace() {
                 <div className={styles.example}>
                   <Image
                     className={styles.exampleArtwork}
-                    src="/images/studio-backdrop.webp"
+                    src="/images/cloudy-meadow.webp"
                     alt=""
-                    width={1024}
-                    height={1024}
+                    width={1774}
+                    height={887}
                     sizes="(max-width: 64rem) 90vw, 520px"
                     preload
                   />

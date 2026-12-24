@@ -89,7 +89,7 @@ export function SponsorSection() {
               aria-hidden="true"
             >
               <Image
-                src="/images/forest-preview.webp"
+                src="/images/flowering-mountain.webp"
                 alt=""
                 fill
                 loading="lazy"

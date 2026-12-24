@@ -49,16 +49,16 @@ test("the landing page and Studio navigate and retain the light theme", async ({
 
 test("the supplied hero asset decodes locally and the favicon resolves", async ({ page, request }) => {
   await page.goto("/");
-  const heroImage = page.locator('img[src*="horizon.webp"]');
+  const heroImage = page.locator('img[src*="cloudy-meadow.webp"]');
   await expect(heroImage).toBeVisible();
   const hero = await heroImage.evaluate(async (image: HTMLImageElement) => {
     await image.decode();
     return [image.naturalWidth, image.naturalHeight];
   });
   expect(hero[0]).toBeGreaterThan(0);
-  expect(Math.abs(hero[0] / hero[1] - 1672 / 941)).toBeLessThan(0.02);
+  expect(Math.abs(hero[0] / hero[1] - 1774 / 887)).toBeLessThan(0.02);
 
-  const heroAsset = await request.get("/images/horizon.webp");
+  const heroAsset = await request.get("/images/cloudy-meadow.webp");
   expect(heroAsset.ok()).toBe(true);
   expect(heroAsset.headers()["content-type"]).toContain("image/webp");
 

@@ -20,7 +20,7 @@ const tools = [
     href: "/studio",
     action: "Open Screenshot Studio",
     image: "/images/screenshot-studio-preview.webp",
-    alt: "Illustration of a framed terminal sample over a sunset gradient",
+    alt: "Illustration of a framed terminal sample over a cloudy meadow",
     width: 832,
     height: 578,
     featured: true,
@@ -30,8 +30,8 @@ const tools = [
     title: "Tweet Studio",
     description: "Turn an X post into a beautiful, share-ready image.",
     keywords: "twitter post social media",
-    href: "/tools/tweet",
-    action: "Open Tweet Studio",
+    href: null,
+    action: "Coming soon",
     image: "/images/tweet-studio-preview.webp",
     alt: "Sample Afterframe post card on a soft sage gradient",
     width: 832,
@@ -109,10 +109,14 @@ export function ToolDiscovery() {
               <div className={styles.info}>
                 <h2>{tool.title}</h2>
                 <p>{tool.description}</p>
-                <Button href={tool.href} prefetch={false} className={styles.action}>
-                  {tool.action}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
-                </Button>
+                {tool.href ? (
+                  <Button href={tool.href} prefetch={false} className={styles.action}>
+                    {tool.action}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" /></svg>
+                  </Button>
+                ) : (
+                  <Button disabled className={styles.action}>{tool.action}</Button>
+                )}
               </div>
               <div className={styles.artwork}>
                 <Image src={tool.image} alt={tool.alt} width={tool.width} height={tool.height} unoptimized loading={tool.featured ? "eager" : "lazy"} />

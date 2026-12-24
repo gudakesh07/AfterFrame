@@ -1,0 +1,46 @@
+name: Contribution task
+description: Propose a focused change to documentation, tests, accessibility or maintenance.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing to Afterframe. Search existing issues before opening a new one.
+        Use synthetic examples and report security concerns privately through the [security policy](https://github.com/gudakesh07/AfterFrame/blob/main/SECURITY.md).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Product area
+      options:
+        - Screenshot Studio
+        - Tweet Studio (experimental)
+        - Website
+        - Developer experience
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What would this change help someone do?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed change
+      description: Describe one task and link to relevant files if known.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Acceptance criteria
+      description: Describe how a reviewer can verify the result.
+      placeholder: A reviewer can reproduce the expected result by…
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Related issues or examples

@@ -2,6 +2,9 @@ name: Feature request
 description: Propose a focused improvement
 labels: ["enhancement"]
 body:
+  - type: markdown
+    attributes:
+      value: Search existing issues first. Use synthetic examples and report security concerns privately through the [security policy](https://github.com/gudakesh07/AfterFrame/blob/main/SECURITY.md).
   - type: dropdown
     id: area
     attributes:
@@ -19,6 +22,13 @@ body:
     id: proposal
     attributes:
       label: Proposed feature and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Acceptance criteria
+      description: What should a reviewer be able to do when the feature is complete?
     validations:
       required: true
   - type: textarea

@@ -40,5 +40,8 @@ describe("Export filename and dimensions helpers", () => {
   it("normalizes user filenames and keeps target extension", () => {
     expect(normalizeExportFilename("  release/notes.jpg ", "webp")).toBe("release-notes.webp");
     expect(normalizeExportFilename("", "png")).toBe("afterframe-export.png");
+    expect(normalizeExportFilename("   ", "png")).toBe("afterframe-export.png");
+    expect(normalizeExportFilename("   ", "jpeg")).toBe("afterframe-export.jpeg");
+    expect(normalizeExportFilename("   ", "webp")).toBe("afterframe-export.webp");
   });
 });

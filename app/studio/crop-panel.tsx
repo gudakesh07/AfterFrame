@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { PercentCrop } from "react-image-crop";
 import {
   CROP_RATIOS,
@@ -119,6 +119,7 @@ export function CropPanel({
 }: CropPanelProps) {
   const [tolerance, setTolerance] = useState(doc.smartTrim.tolerance);
   const [trimMessage, setTrimMessage] = useState("");
+  const toleranceHintId = useId();
 
   const handleSmartTrim = (nextTolerance = tolerance) => {
     const trimmed = detectSmartTrim(doc.source.image, nextTolerance);
@@ -229,6 +230,7 @@ export function CropPanel({
           <input
             type="range"
             aria-label="Smart Trim tolerance"
+            aria-describedby={toleranceHintId}
             min={4}
             max={48}
             value={tolerance}
@@ -239,6 +241,9 @@ export function CropPanel({
             }}
           />
         </label>
+        <p id={toleranceHintId} className={styles.hintText}>
+          Higher tolerance lets Smart Trim treat more shades similar to the border color as part of the margin.
+        </p>
         {trimMessage && <p className={styles.hintText}>{trimMessage}</p>}
       </div>
     </div>

@@ -527,6 +527,17 @@ test("Studio fits desktop, tablet, and mobile viewports without overflow and man
   await expect(dialog).toHaveCount(0);
 });
 
+test("Smart Trim tolerance explains what a higher value does", async ({ page }) => {
+  await page.goto("/studio");
+  await page.locator('input[type="file"]').setInputFiles("public/images/studio-sample.webp");
+  await expect(page.getByTestId("studio-render-canvas")).toBeVisible();
+  await selectTool(page, "Crop image");
+
+  const hint = "Higher tolerance lets Smart Trim treat more shades similar to the border color as part of the margin.";
+  await expect(page.getByText(hint)).toBeVisible();
+  await expect(page.getByRole("slider", { name: "Smart Trim tolerance" })).toHaveAccessibleDescription(hint);
+});
+
 test("Studio completes the full release workflow: upload, edit across categories, redact, theme, export, and replace", async ({ page }) => {
   const consoleErrors: string[] = [];
   page.on("console", (msg) => {

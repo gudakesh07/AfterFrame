@@ -11,6 +11,20 @@ async function selectTool(page: Page, name: string) {
   await tool.click();
 }
 
+test("Tools link has the visible accessible name and opens discovery by keyboard", async ({ page }) => {
+  await page.goto("/studio");
+  const tools = page.getByRole("link", { name: "Tools", exact: true });
+  await expect(tools).toHaveCount(1);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to canvas" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Back to Afterframe" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(tools).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/tools");
+});
+
 test("Studio exposes editing categories, an empty canvas, and a local image preview", async ({ page }) => {
   await page.goto("/studio");
   await expect(page.getByRole("heading", { name: "Style your screenshot." })).toBeVisible();

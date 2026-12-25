@@ -4,6 +4,20 @@ import { join } from "node:path";
 import ts from "typescript";
 import { LONG_POST, MEDIA_POST } from "../fixtures/tweet-posts";
 
+test("Tools link has the visible accessible name and opens discovery by keyboard", async ({ page }) => {
+  await page.goto("/tools/tweet");
+  const tools = page.getByRole("link", { name: "Tools", exact: true });
+  await expect(tools).toHaveCount(1);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to preview" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Back to Afterframe" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(tools).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL("/tools");
+});
+
 test("Tweet Studio opens from discovery, keeps a local sample and preserves the theme", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", request => requests.push(request.url()));
@@ -24,7 +38,7 @@ test("Tweet Studio opens from discovery, keeps a local sample and preserves the 
   await theme.click();
   await expect(page.locator("#studio-workspace")).toHaveCSS("color-scheme", "dark");
   expect(await canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL())).toBe(before);
-  await page.getByRole("link", { name: "Back to Image Studio" }).click();
+  await page.getByRole("link", { name: "Tools", exact: true }).click();
   await expect(page).toHaveURL("/tools");
   await expect(page.locator("#studio-workspace")).toHaveCSS("color-scheme", "dark");
   await page.getByRole("link", { name: "Open Tweet Studio" }).click();
@@ -40,7 +54,7 @@ test("Tweet Studio fits all requested widths and keeps logical preview dimension
   const focusOrder = [
     page.getByRole("link", { name: "Skip to preview" }),
     page.getByRole("link", { name: "Back to Afterframe" }),
-    page.getByRole("link", { name: "Back to Image Studio" }),
+    page.getByRole("link", { name: "Tools", exact: true }),
     page.getByRole("button", { name: "Dark mode" }),
     page.getByRole("button", { name: "More settings", exact: true }),
     page.getByRole("button", { name: "Export" }),

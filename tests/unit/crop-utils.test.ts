@@ -53,6 +53,24 @@ describe("Crop utils & conservative Smart Trim", () => {
     expect(computeSmartTrimBounds(mixed, 60, 60, 12)).toBeNull();
   });
 
+  it("treats more shades as margin when tolerance increases", () => {
+    const size = 40;
+    const data = makeSolidBuffer(size, size, [200, 200, 200, 255]);
+    const fill = (inset: number, [r, g, b]: [number, number, number]) => {
+      for (let y = inset; y < size - inset; y += 1) {
+        for (let x = inset; x < size - inset; x += 1) {
+          data.set([r, g, b], (y * size + x) * 4);
+        }
+      }
+    };
+    // Reference border, then a slightly different border shade, then the subject
+    fill(4, [210, 200, 200]);
+    fill(10, [30, 36, 44]);
+
+    expect(computeSmartTrimBounds(data, size, size, 5)).toEqual({ x: 4, y: 4, width: 32, height: 32 });
+    expect(computeSmartTrimBounds(data, size, size, 12)).toEqual({ x: 10, y: 10, width: 20, height: 20 });
+  });
+
   it("maps crop coordinates accurately before and after 90° rotation", () => {
     const crop = orientedPercentToSourceCrop({ x: 10, y: 20, width: 50, height: 40 }, 1000, 500, 0);
     expect(crop).toEqual({ x: 100, y: 100, width: 500, height: 200 });

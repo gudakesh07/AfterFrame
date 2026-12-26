@@ -26,6 +26,13 @@
 
 The public source package uses original geometric background artwork and fictional sample images. See [asset provenance](ASSETS.md).
 
+## First screenshot export
+
+1. Open **Screenshot Studio** from the link at the top of this page.
+2. In the empty workspace, choose **Try a sample** to load the bundled terminal image.
+3. Choose **Export** in the toolbar, select **PNG**, then choose **Download PNG**.
+4. Open the downloaded `.png` from your browser's Downloads list. If your browser asks where to save it, note the selected folder.
+
 ## Privacy
 
 Screenshot files are decoded, edited and rendered locally using browser APIs. Exports and clipboard copies are generated from the canvas. Use solid redaction for confidential information and inspect the exported image before sharing. The official Vercel deployment uses analytics, and optional experimental Tweet Studio retrieval contacts an external provider. See [privacy engineering](docs/privacy.md).

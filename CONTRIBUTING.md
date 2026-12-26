@@ -26,14 +26,6 @@ pnpm test:e2e
 
 Browser tests start the production build on port 3100, with experimental retrieval disabled at build time. To use an existing production server, set `AFTERFRAME_TEST_URL`. To use a locally installed Chromium, set `AFTERFRAME_CHROMIUM_PATH`.
 
-### Export a local Tweet Studio sample
-
-1. Build with `NEXT_PUBLIC_ENABLE_EXPERIMENTAL_TWEET_RETRIEVAL=false pnpm build` and run `pnpm start`. In PowerShell, set `$env:NEXT_PUBLIC_ENABLE_EXPERIMENTAL_TWEET_RETRIEVAL = "false"` before running `pnpm build`.
-2. Open [Tweet Studio](http://localhost:3000/tools/tweet) directly. The tools directory lists it as **Coming soon**.
-3. Open **More settings** and choose **Long post** or **With media** under **Local sample**. Leave the X post URL empty.
-4. Once the preview updates, choose **Export**, then **Download PNG**. Open the downloaded image and check that it shows the selected post.
-
-The [Tweet Studio browser tests](tests/browser/tweet.spec.ts) cover local samples and exports. With the production build ready, run `pnpm test:e2e tests/browser/tweet.spec.ts`.
 
 ## Changes and review
 

@@ -34,6 +34,16 @@ describe("Tweet Studio model and layout", () => {
     expect(wrapText("hello world", 60, measure)).toEqual(["hello", "world"]);
   });
 
+  it("keeps skin-tone modifiers attached to their emoji when wrapping", () => {
+    const thumbs = "👍🏽".repeat(12);
+    const lines = wrapText(thumbs, 40, measure);
+    expect(lines.length).toBeGreaterThan(1);
+    lines.forEach(line => {
+      expect([...segments.segment(line)].every(({ segment }) => segment === "👍🏽")).toBe(true);
+    });
+    expect(lines.join("")).toBe(thumbs);
+  });
+
   it("grows composition dimensions with text and retains all lines", () => {
     const settings = createTweetEditorState().composition;
     const sample = layoutTweetCard(ctx, SAMPLE_POST, settings);

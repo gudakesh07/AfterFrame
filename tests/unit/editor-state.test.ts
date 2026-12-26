@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { CANVAS_PRESETS, clampCanvasDimension } from "../../app/studio/canvas-presets";
+import {
+  CANVAS_PRESETS,
+  clampCanvasDimension,
+  MAX_CANVAS_SIDE,
+  MIN_CANVAS_SIDE,
+} from "../../app/studio/canvas-presets";
 import {
   applyFramePreset,
   createDefaultDocument,
@@ -83,6 +88,40 @@ describe("Studio editor state & composition metrics", () => {
     });
     expect(clampCanvasDimension(50)).toBe(120);
     expect(clampCanvasDimension(9999)).toBe(4096);
+  });
+
+  it("clamps custom canvas height while keeping width fixed", () => {
+    const state = editorHistoryReducer(initialHistoryState, {
+      type: "SET_SOURCE",
+      source: mockSource(800, 600),
+    });
+    const tooShort = editorHistoryReducer(state, {
+      type: "UPDATE_DOCUMENT",
+      patch: {
+        canvas: {
+          mode: "custom",
+          presetId: "custom",
+          width: clampCanvasDimension(800),
+          height: clampCanvasDimension(MIN_CANVAS_SIDE - 1),
+        },
+      },
+    });
+    expect(tooShort.present?.canvas.width).toBe(800);
+    expect(tooShort.present?.canvas.height).toBe(MIN_CANVAS_SIDE);
+
+    const tooTall = editorHistoryReducer(state, {
+      type: "UPDATE_DOCUMENT",
+      patch: {
+        canvas: {
+          mode: "custom",
+          presetId: "custom",
+          width: clampCanvasDimension(800),
+          height: clampCanvasDimension(MAX_CANVAS_SIDE + 1),
+        },
+      },
+    });
+    expect(tooTall.present?.canvas.width).toBe(800);
+    expect(tooTall.present?.canvas.height).toBe(MAX_CANVAS_SIDE);
   });
 
   it("groups continuous slider updates into one history transaction and applies style presets safely", () => {

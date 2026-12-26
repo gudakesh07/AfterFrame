@@ -35,4 +35,17 @@ describe("Privacy mask coordinate mapping", () => {
     );
     expect(overlapping).toEqual({ left: 0, top: 0, width: 50, height: 50 });
   });
+
+  it("covers the entire crop when the mask extends beyond every crop edge", () => {
+    const insetCrop = { x: 200, y: 100, width: 400, height: 200 };
+    const mask = { x: 100, y: 50, width: 700, height: 400 };
+
+    expect(sourceRectToOverlayPercent(mask, insetCrop, 0, false, false)).toEqual({
+      left: 0,
+      top: 0,
+      width: 100,
+      height: 100,
+    });
+    expect(mask).toEqual({ x: 100, y: 50, width: 700, height: 400 });
+  });
 });

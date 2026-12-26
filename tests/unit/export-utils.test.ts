@@ -44,4 +44,9 @@ describe("Export filename and dimensions helpers", () => {
     expect(normalizeExportFilename("   ", "jpeg")).toBe("afterframe-export.jpeg");
     expect(normalizeExportFilename("   ", "webp")).toBe("afterframe-export.webp");
   });
+
+  it("preserves dots in versioned filenames when changing export format", () => {
+    expect(normalizeExportFilename("release.v2.png", "jpeg")).toBe("release.v2.jpeg");
+    expect(normalizeExportFilename("release.v2.PNG", "jpeg")).toBe("release.v2.jpeg");
+  });
 });

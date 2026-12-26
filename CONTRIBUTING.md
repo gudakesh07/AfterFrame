@@ -26,6 +26,7 @@ pnpm test:e2e
 
 Browser tests start the production build on port 3100, with experimental retrieval disabled at build time. To use an existing production server, set `AFTERFRAME_TEST_URL`. To use a locally installed Chromium, set `AFTERFRAME_CHROMIUM_PATH`.
 
+
 ## Changes and review
 
 - Open an issue for a reproducible bug or focused enhancement. Discuss major architecture changes before implementing them.

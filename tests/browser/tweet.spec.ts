@@ -18,12 +18,10 @@ test("Tools link has the visible accessible name and opens discovery by keyboard
   await expect(page).toHaveURL("/tools");
 });
 
-test("Tweet Studio opens from discovery, keeps a local sample and preserves the theme", async ({ page }) => {
+test("Tweet Studio keeps a local sample and preserves the theme across the tools directory", async ({ page }) => {
   const requests: string[] = [];
   page.on("request", request => requests.push(request.url()));
-  await page.goto("/tools");
-  await page.getByRole("link", { name: "Open Tweet Studio" }).click();
-  await expect(page).toHaveURL("/tools/tweet");
+  await page.goto("/tools/tweet");
   await expect(page.getByRole("heading", { name: "Tweet Studio" })).toBeVisible();
   const canvas = page.getByTestId("tweet-render-canvas");
   await expect(canvas).toBeVisible();
@@ -41,7 +39,8 @@ test("Tweet Studio opens from discovery, keeps a local sample and preserves the 
   await page.getByRole("link", { name: "Tools", exact: true }).click();
   await expect(page).toHaveURL("/tools");
   await expect(page.locator("#studio-workspace")).toHaveCSS("color-scheme", "dark");
-  await page.getByRole("link", { name: "Open Tweet Studio" }).click();
+  await expect(page.getByRole("button", { name: "Coming soon" })).toBeDisabled();
+  await page.goto("/tools/tweet");
   await expect(theme).toHaveAttribute("aria-pressed", "true");
   expect(requests.filter(url => /https:\/\/(?:api\.fxtwitter\.com|publish\.x\.com|pbs\.twimg\.com)/.test(url))).toEqual([]);
 });

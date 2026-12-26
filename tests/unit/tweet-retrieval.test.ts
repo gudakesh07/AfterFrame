@@ -75,6 +75,18 @@ describe("parseTweetPostUrl", () => {
     });
   });
 
+  it("preserves all 25 digits of a post ID and rejects a 26th digit", () => {
+    const postId = "1234567890123456789012345";
+    const url = `https://twitter.com/afterframe/status/${postId}`;
+
+    expect(parseTweetPostUrl(url)).toEqual({
+      ok: true,
+      postId,
+      normalizedUrl: `https://x.com/i/status/${postId}`,
+    });
+    expect(parseTweetPostUrl(`${url}6`).ok).toBe(false);
+  });
+
   it("rejects invalid URLs, lookalikes, non-http schemes, profile URLs, search URLs, and malformed IDs", () => {
     const rejected = [
       "",

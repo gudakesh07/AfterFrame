@@ -250,3 +250,84 @@
     transform: none;
   }
 }
+
+.buttonStack {
+  position: relative;
+}
+
+.petals,
+.collector {
+  position: absolute;
+  pointer-events: none;
+}
+
+.petals {
+  inset: 0;
+  z-index: -1;
+  container-type: size;
+}
+
+.collector {
+  inset: 0 0 auto;
+  z-index: 1;
+}
+
+.petals i,
+.collector i {
+  position: absolute;
+  width: 12px;
+  height: 8px;
+  border-radius: 85% 25% 75% 35%;
+  background: linear-gradient(120deg, #e78ca4, #ffe2e6);
+  clip-path: polygon(0 50%, 40% 0, 100% 0, 84% 45%, 100% 80%, 65% 100%, 15% 95%);
+  animation: drift 16s linear infinite;
+}
+
+.petals i:nth-child(even) {
+  width: 8px;
+  height: 6px;
+  --wind: -12cqw;
+}
+
+@keyframes drift {
+  0% { transform: translateY(-12px) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.65; }
+  30% { transform: translate(12cqw, 30cqh) rotate(115deg) scaleY(0.55); }
+  55% { transform: translate(8cqw, 55cqh) rotate(195deg); }
+  85% { opacity: 0.55; }
+  100% { transform: translate(var(--wind, 52cqw), 102cqh) rotate(390deg); opacity: 0; }
+}
+
+.collector i {
+  top: -5px;
+  left: 71%;
+  animation: settle 19s infinite;
+}
+
+.collector i:nth-child(2) {
+  left: 74%;
+  --angle: -24deg;
+  --offset: 48px;
+  animation-delay: -6s;
+}
+
+.collector i:nth-child(3) {
+  left: 28%;
+  --angle: 35deg;
+  animation-delay: -13s;
+}
+
+@keyframes settle {
+  0% { transform: translate(var(--offset, -90px), -150px) rotate(-160deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  22% { transform: translate(-24px, -65px) rotate(-70deg) scaleY(0.6); }
+  40%, 88% { transform: rotate(var(--angle, 12deg)); opacity: 0.9; }
+  100% { transform: rotate(var(--angle, 12deg)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petals,
+  .collector {
+    display: none;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { reactMascot } from "../../../components/mascot-companion";
 import { CURATED_ARTWORK, GRADIENT_PRESETS, SOLID_SWATCHES } from "../../studio/background-presets";
 import { ColorControl } from "../../studio/color-control";
 import type { BackgroundConfig } from "../../studio/editor-state";
@@ -145,7 +146,10 @@ export function CustomizationDock({
               aria-controls={bgOpen ? "tweet-background-popover" : undefined}
               className={`${styles.bgThumb} ${!bgEnabled ? styles.checker : ""}`}
               style={bgEnabled ? getPreviewBackgroundStyle(bg) : undefined}
-              onClick={() => setBgOpen((prev) => !prev)}
+              onClick={() => {
+                if (!bgOpen) reactMascot("curious");
+                setBgOpen((prev) => !prev);
+              }}
             />
           </div>
         </div>
@@ -304,7 +308,10 @@ export function SecondarySettingsMenu({
         aria-expanded={open}
         aria-controls={open ? "tweet-more-settings" : undefined}
         title="More settings"
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={() => {
+          if (!open) reactMascot("curious");
+          setOpen((prev) => !prev);
+        }}
       >
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M4 7h16 M4 12h16 M4 17h16 M8 5v4 M15 10v4 M10 15v4" />
@@ -402,7 +409,10 @@ export function SecondarySettingsMenu({
             <button
               type="button"
               className={styles.option}
-              onClick={() => onChange(createDefaultComposition())}
+              onClick={() => {
+                onChange(createDefaultComposition());
+                reactMascot("idle");
+              }}
             >
               Reset appearance
             </button>

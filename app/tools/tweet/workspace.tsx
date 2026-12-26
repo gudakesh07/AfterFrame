@@ -1,5 +1,7 @@
 "use client";
 
+import { Companion, reactMascot } from "../../../components/mascot-companion";
+
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -141,6 +143,7 @@ export function TweetWorkspace() {
 
       preparedPostRef.current = nextPost;
       setPrepared({ post: nextPost, assets });
+      reactMascot("excited", { message: "Yayyy! Post ready!" });
       setEditor(previous => ({ ...previous, post: nextPost }));
       setRetrievalState("ready");
     } catch (error) {
@@ -257,10 +260,16 @@ export function TweetWorkspace() {
           <SecondarySettingsMenu
             settings={composition}
             postId={post.id}
-            onChange={(next) => setEditor((previous) => ({ ...previous, composition: next }))}
+            onChange={(next) => {
+              reactMascot("working", { thought: next.ratio !== composition.ratio ? "output" : "text" });
+              setEditor((previous) => ({ ...previous, composition: next }));
+            }}
             onSelectSample={(sampleId) => {
               const sample = LOCAL_SAMPLES.find((item) => item.post.id === sampleId);
-              if (sample) setEditor((previous) => ({ ...previous, post: sample.post }));
+              if (sample) {
+                reactMascot("working", { thought: "quotes" });
+                setEditor((previous) => ({ ...previous, post: sample.post }));
+              }
             }}
           />
           <Button
@@ -278,6 +287,7 @@ export function TweetWorkspace() {
                 resolvedArtworkRef.current?.url === composition.background.imageUrl
                   ? resolvedArtworkRef.current.image
                   : null;
+              reactMascot("happy");
               setExportSnapshot({
                 post,
                 settings: {
@@ -403,9 +413,13 @@ export function TweetWorkspace() {
           </div>
         </div>
         <div className={styles.controls}>
-          <CustomizationDock settings={composition} onChange={next => setEditor(previous => ({ ...previous, composition: next }))} />
+          <CustomizationDock settings={composition} onChange={next => {
+            reactMascot("working", { thought: next.background !== composition.background ? "background" : "tweet" });
+            setEditor(previous => ({ ...previous, composition: next }));
+          }} />
         </div>
       </main>
+      <Companion />
       {exportSnapshot && (
         <TweetExportDialog
           snapshot={exportSnapshot}

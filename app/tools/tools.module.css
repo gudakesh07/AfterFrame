@@ -1,3 +1,7 @@
+:global(html):has(.root) {
+  scrollbar-width: none;
+}
+
 .root.root {
   display: block;
   height: auto;

@@ -1,8 +1,9 @@
 import Image from "next/image";
+import { Companion } from "../mascot-companion";
 import { BorderBeam } from "../ui/border-beam";
 import { EncryptedText } from "../ui/encrypted-text";
 import { Button } from "../ui";
-import { HeroSnow } from "./hero-snow";
+import { HeroSnow, TreeSnow } from "./hero-snow";
 import { Navigation } from "./navigation";
 import { Showcase } from "./showcase";
 import styles from "./hero.module.css";
@@ -19,12 +20,14 @@ export function Hero() {
             src="/images/cloudy-meadow.webp"
             alt=""
             fill
+            unoptimized
             preload
             fetchPriority="high"
             placeholder="blur"
             blurDataURL={HERO_BLUR_DATA_URL}
             sizes="100vw"
           />
+          <TreeSnow />
         </div>
         <HeroSnow />
         <Navigation />
@@ -64,6 +67,7 @@ export function Hero() {
       <div className={styles.preview}>
         <Showcase />
       </div>
+      <Companion floating draggable={false} />
     </section>
   );
 }

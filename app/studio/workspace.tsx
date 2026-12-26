@@ -1,5 +1,7 @@
 "use client";
 
+import { Companion, reactMascot } from "../../components/mascot-companion";
+
 import { motion, MotionConfig } from "framer-motion";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -222,9 +224,10 @@ export function StudioWorkspace() {
 
   const updateDocument = useCallback(
     (patch: Partial<EditorDocumentState>, groupKey?: string) => {
+      reactMascot("working", { thought: tool.id });
       dispatch({ type: "UPDATE_DOCUMENT", patch, groupKey });
     },
-    []
+    [tool.id]
   );
 
   const selectImage = useCallback(async (file: File | "sample" | undefined) => {
@@ -255,6 +258,7 @@ export function StudioWorkspace() {
       setRecoveredSource(null);
       activeSource.current = source;
 
+      reactMascot("excited", { message: "Yayyy! Image ready!" });
       dispatch({ type: "SET_SOURCE", source });
       setTool(tools[0]);
       setInspectorOpen(!isCompactRef.current);
@@ -266,6 +270,7 @@ export function StudioWorkspace() {
       }
     } catch (error) {
       if (!request.signal.aborted) {
+        reactMascot("error");
         setError(error instanceof Error ? error.message : "This image couldn’t be opened.");
       }
     } finally {
@@ -298,6 +303,7 @@ export function StudioWorkspace() {
         setExportOpen(false);
         setConfirmResetOpen(false);
         setDockOpen(false);
+        reactMascot("idle");
         dispatch({ type: "CLEAR_SOURCE" });
         resetAdjustedSourceCache();
       } else if (window.location.pathname === "/studio/screenshotstudio" && !activeSource.current) {
@@ -441,6 +447,7 @@ export function StudioWorkspace() {
       setInspectorOpen(false);
       return;
     }
+    reactMascot("curious");
     setTool(item);
     setInspectorOpen(true);
     if (item.id === "crop" && documentState) enterCropMode(documentState);
@@ -510,6 +517,7 @@ export function StudioWorkspace() {
             onFocus={() => { if (documentState) preloadExport(); }}
             onClick={(event: React.MouseEvent<HTMLButtonElement>) => {
               event.currentTarget.focus();
+              reactMascot("happy");
               setExportOpen(true);
             }}
           >
@@ -855,6 +863,7 @@ export function StudioWorkspace() {
                         documentState.dimensions.height,
                         documentState.transform.rotation
                       );
+                      reactMascot("working", { thought: "crop" });
                       dispatch({
                         type: "UPDATE_DOCUMENT",
                         patch: { crop, smartTrim: { ...documentState.smartTrim, enabled: false } },
@@ -867,6 +876,7 @@ export function StudioWorkspace() {
                       if (isCompactRef.current) setInspectorOpen(false);
                     }}
                     onResetCrop={() => {
+                      reactMascot("working", { thought: "crop" });
                       dispatch({
                         type: "UPDATE_DOCUMENT",
                         patch: { crop: null, smartTrim: { ...documentState.smartTrim, enabled: false } },
@@ -874,6 +884,7 @@ export function StudioWorkspace() {
                       setIsCropping(false);
                     }}
                     onApplySmartTrim={(crop, tolerance) => {
+                      reactMascot("working", { thought: "privacy" });
                       dispatch({
                         type: "UPDATE_DOCUMENT",
                         patch: { crop, smartTrim: { enabled: Boolean(crop), tolerance } },
@@ -909,6 +920,7 @@ export function StudioWorkspace() {
         </aside>
       </div>
 
+      <Companion />
       {exportOpen && documentState && (
         <ExportDialog
           doc={documentState}
@@ -941,6 +953,7 @@ export function StudioWorkspace() {
                 type="button"
                 className={styles.primaryAction}
                 onClick={() => {
+                  reactMascot("idle");
                   dispatch({ type: "RESET_DOCUMENT" });
                   try {
                     localStorage.removeItem("afterframe-style-preset");

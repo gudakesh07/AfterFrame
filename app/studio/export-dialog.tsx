@@ -1,5 +1,6 @@
 "use client";
 
+import { MascotDecoration } from "../../components/mascot-companion";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { EditorDocumentState } from "./editor-state";
 import {
@@ -82,6 +83,7 @@ export function ExportDialog({ doc, onUpdateSettings, onClose }: ExportDialogPro
       <div className={styles.exportDialogContent}>
         <div className={styles.exportHeader}>
           <h3 id="export-dialog-title">Export image</h3>
+          <MascotDecoration />
           <button
             type="button"
             ref={closeRef}

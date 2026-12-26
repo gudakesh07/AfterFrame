@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Analytics } from "@vercel/analytics/next";
+import { MascotProvider } from "../components/mascot-companion";
 import { brand } from "../lib/brand";
 import { themeBootstrap } from "../lib/theme";
 import "@fontsource/geist/latin-400.css";
@@ -21,7 +22,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);document.addEventListener('contextmenu',function(e){e.preventDefault();});${themeBootstrap}` }} />
       </head>
       <body>
-        {children}
+        <MascotProvider>{children}</MascotProvider>
         {process.env.VERCEL === "1" && process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>

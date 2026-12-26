@@ -2,6 +2,43 @@ import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import ts from "typescript";
 
+test("Enter deletes only the first privacy region and renumbers the remaining mask", async ({ page }) => {
+  await page.goto("/studio");
+  await page.locator('input[type="file"]').setInputFiles("public/images/studio-sample.webp");
+  const tools = page.getByRole("navigation", { name: "Editing tools" });
+  await tools.getByRole("button", { name: "More", exact: true }).click();
+  await tools.getByRole("button", { name: "Redact", exact: true }).click();
+  await page.getByRole("button", { name: "Add region" }).click();
+
+  // The first mask is centered. Draw the second in the upper left of the image.
+  const overlay = page.getByLabel("Privacy redaction canvas overlay");
+  const bounds = await overlay.boundingBox();
+  expect(bounds).not.toBeNull();
+  const { x, y, width, height } = bounds!;
+  await page.mouse.move(x + width * 0.1, y + height * 0.1);
+  await page.mouse.down();
+  await page.mouse.move(x + width * 0.25, y + height * 0.25, { steps: 5 });
+  await page.mouse.up();
+
+  const first = page.getByRole("button", { name: "Privacy region 1" });
+  const second = page.getByRole("button", { name: "Privacy region 2" });
+  await expect(second).toBeVisible();
+  const position = await second.boundingBox();
+  expect(position!.y + position!.height).toBeLessThan((await first.boundingBox())!.y);
+
+  const removeFirst = page.getByRole("button", { name: "Delete Region 1" });
+  await removeFirst.focus();
+  await expect(removeFirst).toBeFocused();
+  await page.keyboard.press("Enter");
+
+  await expect(page.getByRole("button", { name: /^Privacy region / })).toHaveCount(1);
+  await expect(page.getByRole("button", { name: /^Delete Region / })).toHaveCount(1);
+  await expect(removeFirst).toBeVisible();
+  await expect(page.getByRole("button", { name: "Region 1 · solid" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Region 2 · solid" })).toHaveCount(0);
+  expect(await first.boundingBox()).toEqual(position);
+});
+
 test("solid redaction protects preview and encoded pixels across overlapping effects and transforms", async ({ page }) => {
   const modules = new Set(["renderer", "adjustments", "canvas-primitives", "editor-state", "export-utils", "privacy-utils"]);
   await page.route("**/__privacy-fixture/**", async route => {

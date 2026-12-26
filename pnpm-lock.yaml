@@ -14,6 +14,9 @@ importers:
       '@fontsource/instrument-serif':
         specifier: 5.3.1
         version: 5.3.1
+      '@fontsource/nunito':
+        specifier: 6.0.0
+        version: 6.0.0
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(next@16.5.2(@babel/core@7.29.20)(@playwright/test@1.66.0)(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
@@ -204,6 +207,9 @@ packages:
 
   '@fontsource/instrument-serif@5.3.1':
     resolution: {integrity: sha512-Z1xRLMeqGfl774ebhwMG7LeOjheQVb/y8vonL7stYirkT/tKA506JJr2Pa0gwHBaiYMMf6CN+cw9bpPhBKdhHQ==}
+
+  '@fontsource/nunito@6.0.0':
+    resolution: {integrity: sha512-vGan0V7Bano5Y2F2/E/y7PVx509Mst2ab6KVZlI15v29nPk6tfEHGqwtH6Vhse+s74hiDOVsG0JY7SpiXm0XqQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2593,6 +2599,8 @@ snapshots:
   '@fontsource/geist@5.3.1': {}
 
   '@fontsource/instrument-serif@5.3.1': {}
+
+  '@fontsource/nunito@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

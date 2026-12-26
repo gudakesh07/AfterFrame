@@ -1,5 +1,7 @@
 "use client";
 
+import { MascotDecoration, reactMascot } from "../../../components/mascot-companion";
+
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import studioStyles from "../../studio/workspace.module.css";
 import {
@@ -72,6 +74,7 @@ export function TweetExportDialog({ snapshot, loadArtwork, onClose }: TweetExpor
 
   async function runExport(action: "download" | "clipboard") {
     if (busy || !budget.ok) return;
+    reactMascot("working", { exporting: true });
     setBusy(action);
     setStatus("");
     setError("");
@@ -80,12 +83,15 @@ export function TweetExportDialog({ snapshot, loadArtwork, onClose }: TweetExpor
         const targetName = normalizeExportFilename(filename, format);
         const blob = await encodeTweetExportBlob(snapshot, format, scale, quality, loadArtwork);
         triggerBlobDownload(blob, targetName);
+        reactMascot("excited", { message: "Yayyy!" });
         setStatus(`Download started: ${targetName} (${budget.width} × ${budget.height} px).`);
       } else {
         await copyTweetToClipboard(snapshot, scale, loadArtwork);
+        reactMascot("happy", { message: "Yayyy!" });
         setStatus(`Copied ${budget.width} × ${budget.height} px PNG to clipboard.`);
       }
     } catch (err) {
+      reactMascot("error", { message: "Oops! Try again?" });
       setError(err instanceof Error ? err.message : "Export failed. Try again.");
     } finally {
       setBusy(null);
@@ -122,6 +128,7 @@ export function TweetExportDialog({ snapshot, loadArtwork, onClose }: TweetExpor
       <div className={studioStyles.exportDialogContent}>
         <div className={studioStyles.exportHeader}>
           <h3 id="tweet-export-dialog-title">Export image</h3>
+          <MascotDecoration />
           <button
             type="button"
             ref={closeRef}

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { Companion } from "../../components/mascot-companion";
 import { BrandMark } from "../../components/brand-mark";
 import { Button, IconButton } from "../../components/ui";
 import { brand } from "../../lib/brand";
@@ -132,6 +133,7 @@ export function ToolDiscovery() {
           )}
         </section>
       </main>
+      <Companion floating />
     </div>
   );
 }

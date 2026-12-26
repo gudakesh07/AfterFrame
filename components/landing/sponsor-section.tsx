@@ -100,6 +100,16 @@ export function SponsorSection() {
 
             <div className={styles.overlay} aria-hidden="true" />
 
+            <div className={styles.petals} aria-hidden="true">
+              {[4, 18, 38, 56, 72, 89, 9, 31, 64, 82].map((left, index) => (
+                <i key={left} style={{
+                  left: left + "%",
+                  animationDuration: 12 + index % 4 * 2 + "s",
+                  animationDelay: -index * 3.7 + "s",
+                }} />
+              ))}
+            </div>
+
             <div className={styles.content}>
               <div className={styles.copyColumn}>
                 <motion.span
@@ -158,6 +168,11 @@ export function SponsorSection() {
                 }
               >
                 <div className={styles.buttonStack}>
+                  <div className={styles.collector} aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </div>
                   <SponsorAction
                     label="GitHub Sponsors"
                     href={sponsorshipLinks.githubSponsors}

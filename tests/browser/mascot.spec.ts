@@ -70,6 +70,13 @@ test("studio reactions follow upload and export with reduced motion", async ({ p
   await expect(dialog.getByRole("status")).toContainText("Download started");
 });
 
+test("the companion has no motion toggle", async ({ page }) => {
+  await page.goto("/");
+  const companion = page.locator("[data-companion]");
+  await expect(companion.getByRole("button", { name: "Dismiss mascot message" })).toBeVisible();
+  await expect(companion.getByRole("button", { name: "Mascot motion" })).toHaveCount(0);
+});
+
 test("the bottom companion greets new and returning visitors", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
@@ -85,18 +92,8 @@ test("the bottom companion greets new and returning visitors", async ({ page }) 
   const mascot = companion.getByRole("button", { name: "Dismiss mascot message" });
   await mascot.click();
   await expect(companion.getByRole("status")).toHaveCount(0);
-  const motion = companion.getByRole("button", { name: "Mascot motion" });
-  await motion.focus();
-  await page.keyboard.press("Space");
-  await expect(motion).toHaveText("Motion off");
-  await expect(mascot.locator("svg")).toHaveCSS("animation-name", "none");
   await page.reload();
   await expect(companion).toContainText("Welcome back!");
-  await expect(motion).toHaveAttribute("aria-pressed", "false");
-  await motion.focus();
-  await page.keyboard.press("Enter");
-  await expect(motion).toHaveText("Motion on");
-  await expect(motion).toHaveAttribute("aria-pressed", "true");
 });
 
 test("eyes follow the pointer and settle when motion is reduced", async ({ page }) => {

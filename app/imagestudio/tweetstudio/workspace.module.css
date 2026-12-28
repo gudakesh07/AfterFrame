@@ -831,5 +831,3 @@
 @media (max-height: 540px) and (min-width: 600px) {
   .dockBar:has(select) { display: flex; }
 }
-
-.root:has([data-companion][data-still="true"]) .dockBar::before { animation: none; }

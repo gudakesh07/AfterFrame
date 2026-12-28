@@ -75,7 +75,6 @@
   cursor: grab;
   overflow: visible;
 }
-[data-still=true] :is(.face, .face *) { animation: none; transition: none; }
 
 .thought, .spark {
   position: absolute;
@@ -102,7 +101,6 @@
 }
 @keyframes reveal { from { opacity: 0; } }
 
-[data-still=true] :is(.spark,.thought) { display: none; }
 
 [data-paused=true] :is(.face, .face *, .spark, .thought, .thought *) { animation-play-state: paused; }
 [data-side=left] .thought { left: auto; right: 100%; }
@@ -129,19 +127,6 @@
   paint-order: stroke;
 }
 .companion:active { cursor: grabbing; }
-.motion {
-  position: absolute;
-  inset: 8px auto 8px 6px;
-  pointer-events: auto;
-  cursor: pointer;
-  padding: 0 8px;
-  border: 1px solid var(--color-border);
-  border-radius: 22px;
-  background: var(--color-surface);
-  color: var(--color-ink);
-  font: 800 12px Nunito, sans-serif;
-}
-[data-side=right] .motion { left: auto; right: 6px; }
 .companion[data-draggable=false] { cursor: pointer; touch-action: auto; }
 .companion:active .face { scale: .97; }
 @media (hover: hover) and (pointer: fine) {
@@ -246,8 +231,6 @@
 .words { display: block; animation: reveal .18s var(--ease-out) var(--typing) both; }
 @keyframes finishTyping { to { opacity: 0; visibility: hidden; } }
 @keyframes pulse { 50% { transform: translateY(-3px); opacity: .5; } }
-[data-still=true] .dots { display: none; }
-[data-still=true] .words { animation: none; }
 [data-paused=true] :is(.dots, .dots i, .words) { animation-play-state: paused; }
 
 @keyframes greet {
@@ -255,7 +238,6 @@
   5%, 96% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: translateY(2px) scale(.97); }
 }
-[data-still=true] .message { animation: none; }
 [data-paused=true] .message { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .message, .words { animation: none; }

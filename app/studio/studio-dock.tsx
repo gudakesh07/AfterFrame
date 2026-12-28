@@ -17,7 +17,7 @@ interface StudioDockProps {
   onOpenChange?: (open: boolean) => void;
   onCropIntent?: () => void;
   onResetFrame?: () => void;
-  onResetAll?: () => void;
+  onResetAll?: (returnFocus: HTMLButtonElement | null) => void;
   canResetAll?: boolean;
 }
 
@@ -155,8 +155,9 @@ export function StudioDock({
               data-mobile-only="true"
               className={styles.dockMenuButton}
               onClick={() => {
-                onResetAll();
-                pendingFocusRef.current = "close";
+                // Let the dialog take focus. The menu item will be hidden when it closes.
+                pendingFocusRef.current = null;
+                onResetAll(moreButtonRef.current);
                 setOpen(false);
               }}
             >

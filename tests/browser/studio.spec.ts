@@ -418,11 +418,39 @@ test("Studio supports Ctrl+Z undo/redo and confirms reset all", async ({ page })
   await page.keyboard.press(process.platform === "darwin" ? "Meta+Shift+z" : "Control+Shift+z");
   await expect(page.getByText("Output 704 × 456 px")).toBeVisible();
 
-  await page.getByRole("button", { name: "Reset all edits" }).click();
+  const reset = page.getByRole("button", { name: "Reset all edits" });
+  await reset.press("Enter");
   const dialog = page.getByRole("dialog", { name: "Reset entire composition?" });
+  await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText("Output 704 × 456 px")).toBeVisible();
+  await expect(reset).toBeFocused();
+
+  await page.keyboard.press("Enter");
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Reset edits" }).click();
   await expect(page.getByText("Output 704 × 450 px")).toBeVisible();
+});
+
+test("Escape from reset on mobile returns focus to More without losing the edit", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/studio");
+  await page.locator('input[type="file"]').setInputFiles("public/images/studio-sample.webp");
+  await selectTool(page, "Background");
+  await page.getByRole("tab", { name: "Solid" }).click();
+  const sage = page.getByRole("radio", { name: "Sage" });
+  await sage.click();
+
+  const more = page.getByRole("button", { name: "More", exact: true });
+  await more.press("Enter");
+  await page.getByRole("button", { name: "Reset all edits" }).press("Enter");
+  const dialog = page.getByRole("dialog", { name: "Reset entire composition?" });
+  await expect(dialog.getByRole("button", { name: "Cancel" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(more).toBeFocused();
+  await expect(sage).toHaveAttribute("aria-checked", "true");
 });
 
 test("Studio adds solid, blur, and pixelate privacy masks aligned with content and deletes them", async ({ page }) => {

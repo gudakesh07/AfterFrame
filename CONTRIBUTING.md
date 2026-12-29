@@ -26,6 +26,14 @@ pnpm test:e2e
 
 Browser tests start the production build on port 3100, with experimental retrieval disabled at build time. To use an existing production server, set `AFTERFRAME_TEST_URL`. To use a locally installed Chromium, set `AFTERFRAME_CHROMIUM_PATH`.
 
+To run a single browser spec after building and installing Chromium, pass its path to Playwright:
+
+```sh
+pnpm test:e2e tests/browser/privacy.spec.ts
+```
+
+Add `--list` to check which tests will run without starting the browser. Use the same command with any spec in `tests/browser/`.
+
 
 ## Changes and review
 

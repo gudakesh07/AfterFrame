@@ -108,4 +108,26 @@ describe("Crop utils & conservative Smart Trim", () => {
     expect(Math.round(roundTrip.width)).toBe(40);
     expect(Math.round(roundTrip.height)).toBe(50);
   });
+
+  it("maps a half-turn crop to the expected coordinates and back", () => {
+    const source = { x: 20, y: 10, width: 60, height: 30 };
+    const oriented = sourceCropToOrientedPercent(source, 200, 100, 180);
+
+    expect(oriented.x).toBeCloseTo(60);
+    expect(oriented.y).toBeCloseTo(60);
+    expect(oriented.width).toBeCloseTo(30);
+    expect(oriented.height).toBeCloseTo(30);
+    expect(orientedPercentToSourceCrop(oriented, 200, 100, 180)).toEqual(source);
+  });
+
+  it("maps an edge-aligned crop after a left turn and back", () => {
+    const source = { x: 0, y: 10, width: 40, height: 30 };
+    const oriented = sourceCropToOrientedPercent(source, 200, 100, 270);
+
+    expect(oriented.x).toBeCloseTo(10);
+    expect(oriented.y).toBeCloseTo(80);
+    expect(oriented.width).toBeCloseTo(30);
+    expect(oriented.height).toBeCloseTo(20);
+    expect(orientedPercentToSourceCrop(oriented, 200, 100, 270)).toEqual(source);
+  });
 });

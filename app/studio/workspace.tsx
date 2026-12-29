@@ -129,6 +129,7 @@ export function StudioWorkspace() {
   const input = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const canvasRegion = useRef<HTMLElement>(null);
+  const resetTrigger = useRef<HTMLButtonElement>(null);
   const inspector = useRef<HTMLElement>(null);
   const activeSource = useRef<ImageSource>(null);
   const recoveredUrlRef = useRef<string | null>(null);
@@ -348,18 +349,28 @@ export function StudioWorkspace() {
     };
   }, [selectImage]);
 
+  function openResetDialog(trigger: HTMLButtonElement | null) {
+    resetTrigger.current = trigger;
+    setConfirmResetOpen(true);
+  }
+
+  const cancelReset = useCallback(() => {
+    setConfirmResetOpen(false);
+    resetTrigger.current?.focus({ preventScroll: true });
+  }, []);
+
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.defaultPrevented || exportOpen || dockOpen) return;
-      if (event.key === "Escape") {
-        if (confirmResetOpen) {
-          setConfirmResetOpen(false);
-          return;
-        }
-        if (isCropping) {
-          setIsCropping(false);
-          return;
-        }
+      if (event.defaultPrevented || exportOpen) return;
+      // The dock reports that it closed in an effect, after the dialog has taken focus.
+      if (event.key === "Escape" && confirmResetOpen) {
+        cancelReset();
+        return;
+      }
+      if (dockOpen) return;
+      if (event.key === "Escape" && isCropping) {
+        setIsCropping(false);
+        return;
       }
 
       const target = event.target;
@@ -389,7 +400,7 @@ export function StudioWorkspace() {
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [exportOpen, confirmResetOpen, isCropping, dockOpen]);
+  }, [exportOpen, confirmResetOpen, isCropping, dockOpen, cancelReset]);
 
   useEffect(() => {
     if (hasImage) canvasRegion.current?.focus({ preventScroll: true });
@@ -565,7 +576,7 @@ export function StudioWorkspace() {
                 type="button"
                 className={`${styles.canvasResetButton} ${styles.canvasResetRight}`}
                 disabled={history.past.length === 0}
-                onClick={() => setConfirmResetOpen(true)}
+                onClick={(event) => openResetDialog(event.currentTarget)}
               >
                 Reset all edits
               </button>
@@ -790,7 +801,7 @@ export function StudioWorkspace() {
               onOpenChange={setDockOpen}
               onCropIntent={preloadCrop}
               onResetFrame={documentState ? handleResetFrame : undefined}
-              onResetAll={documentState ? () => setConfirmResetOpen(true) : undefined}
+              onResetAll={documentState ? openResetDialog : undefined}
               canResetAll={history.past.length > 0}
               onSelect={(id) => {
                 const next = tools.find((item) => item.id === id);
@@ -930,7 +941,7 @@ export function StudioWorkspace() {
       )}
 
       {confirmResetOpen && (
-        <div className={styles.dialogBackdrop} role="presentation" onClick={() => setConfirmResetOpen(false)}>
+        <div className={styles.dialogBackdrop} role="presentation" onClick={cancelReset}>
           <div
             className={styles.dialogCard}
             role="dialog"
@@ -945,7 +956,7 @@ export function StudioWorkspace() {
                 type="button"
                 autoFocus
                 className={styles.secondaryAction}
-                onClick={() => setConfirmResetOpen(false)}
+                onClick={cancelReset}
               >
                 Cancel
               </button>

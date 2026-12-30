@@ -87,4 +87,56 @@ describe("Photo adjustments pixel pipeline", () => {
     expect(createElement).toHaveBeenCalledTimes(2);
     expect(getImageData).toHaveBeenCalledTimes(3);
   });
+
+  it("invalidates cached pixels when exposure changes", () => {
+    const getImageData = vi.fn(() => ({
+      data: new Uint8ClampedArray([100, 100, 100, 255]),
+    }));
+    const renderedPixels: Uint8ClampedArray[] = [];
+    const putImageData = vi.fn((imageData: { data: Uint8ClampedArray }) => {
+      renderedPixels.push(new Uint8ClampedArray(imageData.data));
+    });
+    const fakeCanvas = {
+      width: 0,
+      height: 0,
+      getContext: () => ({
+        clearRect: vi.fn(),
+        drawImage: vi.fn(),
+        getImageData,
+        putImageData,
+      }),
+    };
+    vi.stubGlobal("document", { createElement: vi.fn(() => fakeCanvas) });
+
+    const img = { naturalWidth: 100, naturalHeight: 100 } as HTMLImageElement;
+    const crop = { x: 0, y: 0, width: 100, height: 100 };
+    const firstCanvas = createAdjustedSourceCanvas(
+      img,
+      crop,
+      { ...DEFAULT_ADJUSTMENTS, exposure: 10 },
+      1,
+      1,
+    );
+    const secondCanvas = createAdjustedSourceCanvas(
+      img,
+      crop,
+      { ...DEFAULT_ADJUSTMENTS, exposure: 50 },
+      1,
+      1,
+    );
+
+    expect(renderedPixels[0].slice(0, 3)).not.toEqual(renderedPixels[1].slice(0, 3));
+
+    const cachedCanvas = createAdjustedSourceCanvas(
+      img,
+      crop,
+      { ...DEFAULT_ADJUSTMENTS, exposure: 50 },
+      1,
+      1,
+    );
+    expect(cachedCanvas).toBe(secondCanvas);
+    expect(cachedCanvas).toBe(firstCanvas);
+    expect(getImageData).toHaveBeenCalledTimes(2);
+    expect(putImageData).toHaveBeenCalledTimes(2);
+  });
 });

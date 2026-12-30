@@ -50,6 +50,23 @@ describe("Studio editor state & composition metrics", () => {
     expect(redone.present?.composition.padding).toBe(48);
   });
 
+  it("discards the abandoned redo branch after a new background edit", () => {
+    const start = editorHistoryReducer(initialHistoryState, { type: "SET_SOURCE", source: mockSource() });
+    const backgroundA = start.present!.background;
+    const backgroundB = { ...backgroundA, type: "solid" as const, value: "#123456" };
+    const backgroundC = { ...backgroundA, type: "solid" as const, value: "#654321" };
+
+    const edited = editorHistoryReducer(start, { type: "UPDATE_DOCUMENT", patch: { background: backgroundB } });
+    const undone = editorHistoryReducer(edited, { type: "UNDO" });
+    const branched = editorHistoryReducer(undone, { type: "UPDATE_DOCUMENT", patch: { background: backgroundC } });
+
+    expect(branched.future).toHaveLength(0);
+    expect(editorHistoryReducer(branched, { type: "REDO" }).present?.background).toEqual(backgroundC);
+    const secondUndo = editorHistoryReducer(branched, { type: "UNDO" });
+    expect(secondUndo.present?.background).toEqual(backgroundA);
+    expect(editorHistoryReducer(secondUndo, { type: "REDO" }).present?.background).toEqual(backgroundC);
+  });
+
   it("createDefaultDocument preserves source dimensions", () => {
     const doc = createDefaultDocument(mockSource(800, 600));
     expect(doc.dimensions).toEqual({ width: 800, height: 600 });

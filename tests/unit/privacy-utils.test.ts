@@ -48,4 +48,30 @@ describe("Privacy mask coordinate mapping", () => {
     });
     expect(mask).toEqual({ x: 100, y: 50, width: 700, height: 400 });
   });
+  it("maps a vertically flipped mask and restores its source rectangle", () => {
+    const crop = { x: 0, y: 0, width: 100, height: 100 };
+    const mask = { x: 15, y: 5, width: 20, height: 10 };
+
+    const overlay = sourceRectToOverlayPercent(mask, crop, 0, false, true);
+    expect(overlay).not.toBeNull();
+    expect(overlay!.left).toBeCloseTo(15);
+    expect(overlay!.top).toBeCloseTo(85);
+    expect(overlay!.width).toBeCloseTo(20);
+    expect(overlay!.height).toBeCloseTo(10);
+    expect(overlayPercentToSourceRect(overlay!, crop, 0, false, true)).toEqual(mask);
+  });
+
+  it("returns null for touching crop edges but shows a one-pixel intersection", () => {
+    const crop = { x: 40, y: 0, width: 50, height: 100 };
+    const mask = { x: 20, y: 10, width: 20, height: 20 };
+    expect(sourceRectToOverlayPercent(mask, crop, 0, false, false)).toBeNull();
+
+    expect(sourceRectToOverlayPercent({ ...mask, x: 21 }, crop, 0, false, false)).toEqual({
+      left: 0,
+      top: 10,
+      width: 2,
+      height: 20,
+    });
+  });
+
 });

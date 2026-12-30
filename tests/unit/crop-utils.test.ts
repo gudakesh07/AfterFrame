@@ -97,6 +97,25 @@ describe("Crop utils & conservative Smart Trim", () => {
     });
   });
 
+  it("preserves a one-pixel subject but accepts a crop at the 20% minimum", () => {
+    const size = 20;
+    const data = makeSolidBuffer(size, size, [255, 255, 255, 255]);
+    data.set([0, 0, 0, 255], (9 * size + 7) * 4);
+    expect(computeSmartTrimBounds(data, size, size, 12)).toBeNull();
+
+    for (let y = 9; y < 13; y += 1) {
+      for (let x = 7; x < 11; x += 1) {
+        data.set([0, 0, 0, 255], (y * size + x) * 4);
+      }
+    }
+    expect(computeSmartTrimBounds(data, size, size, 12)).toEqual({
+      x: 7,
+      y: 9,
+      width: 4,
+      height: 4,
+    });
+  });
+
   it("maps crop coordinates accurately before and after 90° rotation", () => {
     const crop = orientedPercentToSourceCrop({ x: 10, y: 20, width: 50, height: 40 }, 1000, 500, 0);
     expect(crop).toEqual({ x: 100, y: 100, width: 500, height: 200 });

@@ -16,6 +16,15 @@ describe("Photo adjustments pixel pipeline", () => {
     expect(hasAnyAdjustment(DEFAULT_ADJUSTMENTS)).toBe(false);
   });
 
+  it("preserves partial transparency at full grayscale", () => {
+    const pixel = new Uint8ClampedArray([200, 100, 50, 128]);
+    applyPixelAdjustments(pixel, 1, 1, { ...DEFAULT_ADJUSTMENTS, grayscale: 100 });
+
+    expect(pixel[0]).toBe(pixel[1]);
+    expect(pixel[1]).toBe(pixel[2]);
+    expect(pixel[3]).toBe(128);
+  });
+
   it("applies exposure, temperature, grayscale, and sharpness", () => {
     const pixel = new Uint8ClampedArray([100, 100, 100, 255]);
     applyPixelAdjustments(pixel, 1, 1, { ...DEFAULT_ADJUSTMENTS, exposure: 50 });
